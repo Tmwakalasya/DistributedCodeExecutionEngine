@@ -1,0 +1,20 @@
+syntax = "proto3";
+package engine;
+option go_package = "./execpb";
+service ExecutionEngine{
+  rpc Execute(ExecuteRequest) returns (stream ExecuteResponse);
+}
+message ExecuteRequest{
+  // the message has two parameters, language(Python, Java, C++, C for mvp)
+  // the raw source code, this is the actual code
+  string language = 1;
+  string sourcecode = 2;
+
+
+}
+message ExecuteResponse{
+  bytes std_err = 1;
+  bytes std_output = 2;
+  bool is_finished = 3;
+  int32 exit_code = 4;
+}
